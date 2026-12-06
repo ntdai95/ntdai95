@@ -13,7 +13,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## At a Glance
 
-- The [**Ocean Data ML Platform with RAG**](https://github.com/ntdai95/Resume-Projects/tree/main/Ocean%20Data%20ML%20Platform%20with%20RAG) processes 10.8M sensor records through Spark, forecasting, and RAG. Its retrieval benchmark reached hit@k 0.9 and term recall 0.85.
+- The [**Ocean Data ML Platform with RAG**](https://github.com/ntdai95/Ocean-Data-ML-Platform-with-RAG) processes 10.8M sensor records through Spark, forecasting, and RAG. Its retrieval benchmark reached hit@k 0.9 and term recall 0.85.
 - The [**Multi-Stage IoT Intrusion Detection**](https://github.com/ntdai95/ECE592B-Capstone-Project) combines unsupervised scoring with supervised classification. It reached 99.5% recall at 0.94% FPR and exposed leakage in the benchmark.
 - The [**Distributed Facility Reservation System**](https://github.com/ntdai95/Resume-Projects/tree/main/Distributed%20Facility%20Reservation%20System) interoperates with four peer teams through a shared REST contract. It exposes 27 versioned endpoints backed by 71 pytest tests.
 - The [**Auction Marketplace Microservices**](https://github.com/ntdai95/Auction-Website) splits the marketplace across six Flask services with isolated databases and durable messaging. Its 14 Docker containers use dependency ordered startup.
@@ -57,7 +57,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## Featured Work
 
-### [Ocean Data ML Platform with RAG](https://github.com/ntdai95/Resume-Projects/tree/main/Ocean%20Data%20ML%20Platform%20with%20RAG)
+### [Ocean Data ML Platform with RAG](https://github.com/ntdai95/Ocean-Data-ML-Platform-with-RAG)
 *Personal Project · Python, Spark, XGBoost, MLflow, Optuna, Qdrant, FastAPI, Docker*
 
 This is a platform over **10.8M ocean and weather sensor observations** from NOAA and ONC, two agencies whose NetCDF formats don't agree on much.
