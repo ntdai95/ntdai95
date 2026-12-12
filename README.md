@@ -49,7 +49,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## Education
 
-**M.Eng. Applied Data Science**, University of Victoria - Sep 2025 - Apr 2028<br>
+**M.Eng. Applied Data Science (Co-op)**, University of Victoria - Sep 2025 - Apr 2028<br>
 **M.S. Computer Science**, University of Chicago - Sep 2020 - Mar 2022<br>
 **B.S. Economics**, University of Washington - Sep 2015 - Aug 2019
 
