@@ -78,7 +78,11 @@ On **water temperature**, a naive persistence baseline (predict = previous readi
 ### [Multi-Stage IoT Intrusion Detection](https://github.com/ntdai95/ECE592B-Capstone-Project)
 *Capstone Project (ECE 592B), University of Victoria · team of 7 · Python, XGBoost, scikit-learn*
 
-The detector works in two stages on CIC IoT-DIAD 2024. Stage one scores packets with k-means and an autoencoder, Deep SVDD, and an Anomal-E edge-feature GNN, fused into a single score. Stage two is a supervised flow classifier that consumes it. I compared six models under a hard **1% false-positive budget**. Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
+The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models under a hard **1% false-positive budget**.
+
+- Stage one scores packets with k-means and an autoencoder, Deep SVDD, and an Anomal-E edge-feature GNN, fused into a single score.
+- Stage two is a supervised flow classifier that consumes that score.
+- Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
 
 **The benchmark leaks capture-session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four-condition holdout to isolate it. Under an honest session-disjoint split, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
 
@@ -101,14 +105,18 @@ This is a booking service that had to interoperate with **four other teams' inde
 ### [Auction Marketplace Microservices](https://github.com/ntdai95/Auction-Website)
 *Topics in Software Engineering (MPCS 51205), University of Chicago · team of 4 · Python, Flask, MySQL, MongoDB, RabbitMQ*
 
-This is an auction marketplace split into six Flask REST services (items, users, auctions, transactions, watchlist and messages), each owning its own datastore, so a schema change in one cannot break its callers. Five sit behind their own MySQL database; messages uses MongoDB.
+This is an auction marketplace split into six Flask REST services (items, users, auctions, transactions, watchlist and messages), each owning its own datastore, so a schema change in one cannot break its callers.
 
-Messages move between services through **RabbitMQ** and are stored in MongoDB for durable delivery. The stack runs as **14 Docker containers** with dependency ordered startup on a shared bridge network, so every database is up before the service that reads it.
+- Five services sit behind their own MySQL database, and messages uses MongoDB.
+- Messages move between services through **RabbitMQ** and are stored in MongoDB for durable delivery.
+- The stack runs as **14 Docker containers** with dependency ordered startup on a shared bridge network, so every database is up before the service that reads it.
 
 ---
 
 ### [Anomaly Detection at Scale on Species Data](https://github.com/ntdai95/CSC502-Final-Project)
 *Systems for Massive Datasets (CSC 502), University of Victoria · team of 3 · Python, NumPy, PySpark*
+
+This is an Isolation Forest written from the published paper instead of taken from a library, evaluated against the records eBird's own reviewers flagged as unusual, a **0.75% base rate** across the dataset.
 
 - Implemented the published Isolation Forest algorithm in NumPy on 1,093,203 eBird records, reaching ROC-AUC 0.67.
 - Stratified samples across eight quantile bins to preserve the data distribution and verify linear runtime scaling.
@@ -118,6 +126,8 @@ Messages move between services through **RabbitMQ** and are stored in MongoDB fo
 
 ### [End-to-End Multi-Output Fuel Blending System](https://github.com/ntdai95/Shell.ai-Hackathon-2025)
 *Shell.ai Hackathon 2025 · Python, CatBoost, FastAPI, Docker, AWS EC2*
+
+This predicts **ten properties of a fuel blend** from the fractions and measured properties of its five components, where a linear weighted average of those components does not reproduce the measured blend.
 
 - I built and deployed multi-output regression across 10 blend properties through FastAPI on Dockerized AWS EC2.
 - Advanced CatBoost to deployment based on 5-fold cross-validation with a MAPE of 0.64 versus XGBoost’s 1.29.
