@@ -110,13 +110,9 @@ Messages move between services through **RabbitMQ** and are stored in MongoDB fo
 ### [Anomaly Detection at Scale on Species Data](https://github.com/ntdai95/CSC502-Final-Project)
 *Systems for Massive Datasets (CSC 502), University of Victoria · team of 3 · Python, NumPy, PySpark*
 
-I wrote Isolation Forest **from the published algorithm instead of importing it from a library**, and ran it on 1,093,203 eBird observations across British Columbia.
-
-- I wrote the implementation from scratch in NumPy and processed the data with PySpark.
-- I stratified the sampling across eight quantile bins, which preserves the species frequency distribution.
-- I **observed a geographic form of feature-specific swamping**, and proposed rank transformation and density-aware subsampling as mitigations.
-
-**The detector reached ROC-AUC 0.67, and runtime scaled linearly in tree count.**
+- Implemented the published Isolation Forest algorithm in NumPy on 1,093,203 eBird records, reaching ROC-AUC 0.67.
+- Stratified samples across eight quantile bins to preserve the data distribution and verify linear runtime scaling.
+- Identified geographic swamping in dense regions and proposed rank transformation plus local density subsampling.
 
 ---
 
