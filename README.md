@@ -17,7 +17,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 - The [**Multi-Stage IoT Intrusion Detection**](https://github.com/ntdai95/ECE592B-Capstone-Project) combines unsupervised scoring with supervised classification. It reached 99.5% recall at 0.94% FPR and exposed leakage in the benchmark.
 - The [**Distributed Facility Reservation System**](https://github.com/ntdai95/Distributed-Facility-Reservation-System) interoperates with four peer teams through a shared REST contract. It exposes 27 versioned endpoints backed by 71 pytest tests.
 - The [**Auction Marketplace Microservices**](https://github.com/ntdai95/Auction-Website) splits the marketplace across six Flask services with isolated databases and durable messaging. Its 14 Docker containers use dependency ordered startup.
-- The [**Anomaly Detection at Scale on Species Data**](https://github.com/ntdai95/CSC502-Final-Project) implements Isolation Forest from the published algorithm. It scored 1,093,203 records, putting 12 flagged records in the top 100 for a 16x lift.
+- The [**Anomaly Detection at Scale on Species Data**](https://github.com/ntdai95/CSC502-Final-Project) implements Isolation Forest in NumPy from the published algorithm. It scored 1,093,203 records, putting 12 flagged records in the top 100 for a 16x lift.
 - The [**End-to-End Multi-Output Fuel Blending System**](https://github.com/ntdai95/Shell.ai-Hackathon-2025) deploys multi-output regression through FastAPI. CatBoost reached a MAPE of 0.64 versus XGBoost’s 1.29.
 
 ---
@@ -108,15 +108,15 @@ Messages move between services through **RabbitMQ** and are stored in MongoDB fo
 ---
 
 ### [Anomaly Detection at Scale on Species Data](https://github.com/ntdai95/CSC502-Final-Project)
-*Systems for Massive Datasets (CSC 502), University of Victoria · team of 3 · Python, PySpark, scikit-learn*
+*Systems for Massive Datasets (CSC 502), University of Victoria · team of 3 · Python, NumPy, PySpark*
 
 I wrote Isolation Forest **from the published algorithm instead of importing it from a library**, and ran it on 1,093,203 eBird observations across British Columbia.
 
-- I wrote the implementation from scratch in Python and processed the data with PySpark.
+- I wrote the implementation from scratch in NumPy and processed the data with PySpark.
 - I stratified the sampling across eight quantile bins, which preserves the species frequency distribution.
 - I **observed a geographic form of feature-specific swamping**, and proposed rank transformation and density-aware subsampling as mitigations.
 
-**The shipped run put 12 flagged records in the top 100, a 16x lift on a 0.75% base rate. Runtime scaled linearly in tree count, at a fitted exponent of 1.00.**
+**The detector reached ROC-AUC 0.67 at 200 trees and subsample 2,048. The shipped 100 tree / 256 subsample run put 12 flagged records in the top 100, a 16x lift on a 0.75% base rate, and runtime scaled linearly in tree count at a fitted exponent of 1.00.**
 
 ---
 
