@@ -81,7 +81,7 @@ On **water temperature**, a naive persistence baseline (predict = previous readi
 The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models under a hard **1% false-positive budget**.
 
 - Stage one scores packets with k-means and an autoencoder, Deep SVDD, and an Anomal-E edge-feature GNN, fused into a single score.
-- Stage two is a supervised flow classifier that consumes that score.
+- Stage two is a supervised flow classifier that consumes that score, calibrated to the 1% budget across **206,000** CIC IoT-DIAD 2024 flows.
 - Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
 
 **The benchmark leaks capture-session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four-condition holdout to isolate it. Under an honest session-disjoint split, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
@@ -95,10 +95,10 @@ The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models
 
 This is a booking service that had to interoperate with **four other teams' independent implementations** of one shared HTTP contract that nobody could change unilaterally.
 
-- The service exposes **27 versioned `/v1/` endpoints**, each with published OpenAPI documentation.
-- **71 pytest tests** cover the API, database and reservation-rules layers.
-- Every request checks its session token for existence, one-hour freshness and permission scope.
-- An 847-line SQLite layer over four tables enforces the rules on funds and availability.
+- The service exposes **27 versioned `/v1/` endpoints** with published OpenAPI documentation, the contract the four peer teams built their own implementations against.
+- **71 pytest tests** cover the API, database and reservation-rules layers, and every change reruns the whole suite rather than a subset.
+- Every request checks its session token for existence, one-hour freshness and permission scope, so all 27 endpoints enforce one rule instead of each its own.
+- A SQLite layer over four tables models users, reservations and transactions as half hour blocks, enforcing the rules on funds, conflicts and availability.
 
 ---
 
@@ -107,8 +107,8 @@ This is a booking service that had to interoperate with **four other teams' inde
 
 This is an auction marketplace split into six Flask REST services (items, users, auctions, transactions, watchlist and messages), each owning its own datastore, so a schema change in one cannot break its callers.
 
-- Five services sit behind their own MySQL database, and messages uses MongoDB.
-- Messages move between services through **RabbitMQ** and are stored in MongoDB for durable delivery.
+- Five of the six services sit behind their own MySQL database and messages uses MongoDB, pairing a relational and a document store in one system.
+- Messages move between services through **RabbitMQ** and are stored in MongoDB for durable delivery, so a consumer that is down does not lose them.
 - The stack runs as **14 Docker containers** with dependency ordered startup on a shared bridge network, so every database is up before the service that reads it.
 
 ---
