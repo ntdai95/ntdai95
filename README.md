@@ -118,9 +118,9 @@ This is an auction marketplace split into six Flask REST services (items, users,
 
 This is an Isolation Forest written from the published paper instead of taken from a library, evaluated against the records eBird's own reviewers flagged as unusual, a **0.75% base rate** across the dataset.
 
-- Implemented the published Isolation Forest algorithm in NumPy on 1,093,203 eBird records, reaching ROC-AUC 0.67.
-- Stratified samples across eight quantile bins to preserve the data distribution and verify linear runtime scaling.
-- Identified geographic swamping in dense regions and proposed rank transformation plus local density subsampling.
+- Implemented the published Isolation Forest algorithm in **NumPy** on **1,093,203** eBird records, with PySpark upstream of the model, reaching **ROC-AUC 0.67**.
+- Stratified samples across eight quantile bins to preserve the data distribution, then confirmed the runtime scales linearly in tree count across the sweep.
+- Identified geographic swamping, where dense regions made the model miss unusual records, and proposed rank transformation plus local density subsampling.
 
 ---
 
