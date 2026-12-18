@@ -64,7 +64,7 @@ This is a platform over **10.8M ocean and weather sensor observations** from NOA
 
 - Bronze ingestion runs in pandas and xarray, Spark handles the Silver layer, and the result is a **3.69M-row Gold** forecasting table.
 - I validated the XGBoost forecasts on **chronological** holdouts, because the series is temporally correlated and a random split would leak.
-- Retrieval searches the dataset metadata on a local stack: Sentence Transformers for embedding, Qdrant for vector search and Ollama for generation.
+- **Sentence Transformers** embeds the dataset metadata, **Qdrant** searches those vectors and **Ollama** writes the answer, all three running on the host machine.
 - MLflow tracks the experiments and Optuna runs the hyperparameter search, and Docker Compose containerizes FastAPI together with the vector store.
 
 **I scored retrieval against a held-out query set covering every document, reaching hit@k 0.9 and term recall 0.85.**
