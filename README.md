@@ -84,9 +84,9 @@ The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models
 - Stage two is a supervised flow classifier that consumes that score, calibrated to the 1% budget across **206,000** CIC IoT-DIAD 2024 flows.
 - Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
 
-**The benchmark leaks capture session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a holdout with four conditions to isolate it. Under an honest split with disjoint sessions, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
+**The benchmark leaks capture session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four condition holdout to isolate it. Under an honest split with disjoint sessions, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
 
-**My contribution** was the leakage discovery, the experiment with four conditions, and `verify_context_integrity.py`, which rebuilds the connection count feature over a 60 second window on a truncated capture to prove it uses no future flows.
+**My contribution** was the leakage discovery, the four condition experiment, and `verify_context_integrity.py`, which rebuilds the 60 second connection count feature on a truncated capture to prove it uses no future flows.
 
 ---
 
