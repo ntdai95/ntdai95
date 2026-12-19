@@ -5,7 +5,7 @@ Victoria, BC · [LinkedIn](https://linkedin.com/in/ntdai95) · [Portfolio](https
 
 I spent nearly two years supporting T-Mobile through BeaconFire Inc., building Java and Spring Boot services backed by Kafka and Cassandra. I returned to graduate school to go deeper into ML and data systems, with recent work in Spark pipelines and deployed inference services.
 
-I'm interested in whether a result holds up. On my graduate capstone, that meant showing our own benchmark leaked capture-session identity, and reporting that PR-AUC fell from **0.981 to 0.125** once the split was honest.
+I'm interested in whether a result holds up. On my graduate capstone, that meant showing our own benchmark leaked capture session identity, and reporting that PR-AUC fell from **0.981 to 0.125** once the split was honest.
 
 I am **available from May 2027 to April 2028** for a co-op or internship in software engineering, machine learning, data engineering, or data science, and I am authorized to work in Canada.
 
@@ -67,26 +67,26 @@ This is a platform over **10.8M ocean and weather sensor observations** from NOA
 - **Sentence Transformers** embeds the dataset metadata, **Qdrant** searches those vectors and **Ollama** writes the answer, all three running on the host machine.
 - MLflow tracks the experiments and Optuna runs the hyperparameter search, and Docker Compose containerizes FastAPI together with the vector store.
 
-**I scored retrieval against a held-out query set covering every document, reaching hit@k 0.9 and term recall 0.85.**
+**I scored retrieval against a held out query set covering every document, reaching hit@k 0.9 and term recall 0.85.**
 
 On **water temperature**, a naive persistence baseline (predict = previous reading) beats the tuned XGBoost model on raw RMSE. That is expected for a high-frequency, smooth signal, and it is why this section gives both numbers instead of the model's R² on its own. I extended the check across seven horizons out to 2 hours, and added a version with sensor context (salinity and dissolved oxygen). Persistence won every horizon, and XGBoost’s R² went negative past 30 minutes, which is what a model looks like when it fits training-period noise instead of learning real drift.
 
-**I ran the same benchmark as a control, on a signal from the same ONC network that should be forecastable.** Air temperature from ONC's Baynes Sound weather station has an obvious deterministic driver (the daily solar cycle) that persistence can't anticipate. There, XGBoost wins decisively from 3-12 hours out. Persistence's R² actually goes negative at 6 and 12 hours, while XGBoost cuts RMSE by up to 48% at the 12-hour mark. The pipeline and the evaluation stayed the same. Only the signal changed, and the answer came out the other way.
+**I ran the same benchmark as a control, on a signal from the same ONC network that should be forecastable.** Air temperature from ONC's Baynes Sound weather station has an obvious deterministic driver (the daily solar cycle) that persistence can't anticipate. There, XGBoost wins decisively from 3-12 hours out. Persistence's R² actually goes negative at 6 and 12 hours, while XGBoost cuts RMSE by up to 48% at the twelve hour mark. The pipeline and the evaluation stayed the same. Only the signal changed, and the answer came out the other way.
 
 ---
 
 ### [Multi-Stage IoT Intrusion Detection](https://github.com/ntdai95/ECE592B-Capstone-Project)
 *Capstone Project (ECE 592B), University of Victoria · team of 7 · Python, XGBoost, scikit-learn*
 
-The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models under a hard **1% false-positive budget**.
+The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models under a hard **1% false positive budget**.
 
 - Stage one scores packets with k-means and an autoencoder, Deep SVDD, and an Anomal-E edge-feature GNN, fused into a single score.
 - Stage two is a supervised flow classifier that consumes that score, calibrated to the 1% budget across **206,000** CIC IoT-DIAD 2024 flows.
 - Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
 
-**The benchmark leaks capture-session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four-condition holdout to isolate it. Under an honest session-disjoint split, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
+**The benchmark leaks capture session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a holdout with four conditions to isolate it. Under an honest split with disjoint sessions, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
 
-**My contribution** was the leakage discovery, the four-condition experiment, and `verify_context_integrity.py`, which rebuilds the 60-second connection-count feature on a truncated capture to prove it uses no future flows.
+**My contribution** was the leakage discovery, the experiment with four conditions, and `verify_context_integrity.py`, which rebuilds the connection count feature over a 60 second window on a truncated capture to prove it uses no future flows.
 
 ---
 
@@ -96,7 +96,7 @@ The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models
 This is a booking service that had to interoperate with **four other teams' independent implementations** of one shared HTTP contract that nobody could change unilaterally.
 
 - The service exposes **27 versioned `/v1/` endpoints** with published OpenAPI documentation, the contract the four peer teams built their own implementations against.
-- **71 pytest tests** cover the API, database and reservation-rules layers, and every change reruns the whole suite rather than a subset.
+- **71 pytest tests** cover the API, database and reservation rules layers, and every change reruns the whole suite rather than a subset.
 - Every request checks its session token for existence, one-hour freshness and permission scope, so all 27 endpoints enforce one rule instead of each its own.
 - A SQLite layer over four tables models users, reservations and transactions as half hour blocks, enforcing the rules on funds, conflicts and availability.
 
@@ -131,7 +131,7 @@ This predicts **ten properties of a fuel blend** from the fractions and measured
 
 - I built and deployed multi-output regression across 10 blend properties through FastAPI on Dockerized AWS EC2.
 - Advanced CatBoost to deployment based on 5-fold cross-validation with a MAPE of 0.64 versus XGBoost’s 1.29.
-- I engineered entropy-based mixture metrics and serialized the preprocessing so training and inference stayed consistent.
+- I engineered entropy based mixture metrics and serialized the preprocessing so training and inference stayed consistent.
 
 ---
 
@@ -141,4 +141,4 @@ This predicts **ten properties of a fuel blend** from the fractions and measured
 - In the [**Parallel Image Processing Engine**](https://github.com/ntdai95/Resume-Projects/tree/main/Parallel%20Image%20Processing%20Engine), I implemented grayscale, sharpening, blurring, and edge detection in Go with custom convolution kernels and three execution models. On batches of more than 30 images, fan-in/fan-out reduced runtime by **20%**, while bulk synchronous execution reduced it by **30%**.
 - In the [**Belay Real-Time Chat Application**](https://github.com/ntdai95/Personal-Projects/tree/main/Belay), I built channels, messages, threaded replies, and shareable client-side routes with Flask and JavaScript for Web Development (MPCS 52553) at the University of Chicago. The service uses four SQLite tables, nested REST endpoints, hashed passwords, and a token checked on every authenticated request.
 - In [**Support Ticket Triage**](https://github.com/ntdai95/ECE569A-Final-Project), I worked in a team of four for Selected Topics in Computer Engineering: AI (ECE 569A) at the University of Victoria to compare TF-IDF with a linear SVM, retrieval kNN, and DistilBERT on the same routing task. Retrieval kNN at k=5 won on all three labels, including queue accuracy of **0.702 versus 0.597** for DistilBERT, and the Streamlit demo showed the retrieved tickets behind each prediction.
-- In the [**Loan Approval Classifier**](https://github.com/ntdai95/CSC503-Final-Project), I worked in a team of six for Data Mining (CSC 503) at the University of Victoria to compare tuned XGBoost and neural-network classifiers across baseline, SMOTE, class-weighted, and quantum-transformed feature sets. I applied Fairlearn constraints across age and income and tested a specialist ensemble trained separately on inlier and outlier partitions.
+- In the [**Loan Approval Classifier**](https://github.com/ntdai95/CSC503-Final-Project), I worked in a team of six for Data Mining (CSC 503) at the University of Victoria to compare tuned XGBoost and neural-network classifiers across baseline, SMOTE, class weighted, and quantum transformed feature sets. I applied Fairlearn constraints across age and income and tested a specialist ensemble trained separately on inlier and outlier partitions.
