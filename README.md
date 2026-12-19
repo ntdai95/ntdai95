@@ -62,7 +62,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 This is a platform over **10.8M ocean and weather sensor observations** from NOAA and ONC, two agencies whose NetCDF formats don't agree on much.
 
-- Bronze ingestion runs in pandas and xarray, Spark handles the Silver layer, and the result is a **3.69M-row Gold** forecasting table.
+- Bronze ingestion runs in pandas and xarray, Spark handles the Silver layer, and the result is a **3.69 million row Gold** forecasting table.
 - I validated the XGBoost forecasts on **chronological** holdouts, because the series is temporally correlated and a random split would leak.
 - **Sentence Transformers** embeds the dataset metadata, **Qdrant** searches those vectors and **Ollama** writes the answer, all three running on the host machine.
 - MLflow tracks the experiments and Optuna runs the hyperparameter search, and Docker Compose containerizes FastAPI together with the vector store.
