@@ -67,7 +67,7 @@ This is a platform over 10.8M ocean and weather sensor observations from NOAA an
 - Cut air temperature RMSE by 48% against persistence in a fixed parameter positive control at twelve hours.
 - Served semantic search behind FastAPI, Qdrant and Ollama at hit@k 0.9 and term recall 0.85 on held out queries.
 
-**The same pipeline gave opposite answers on two signals.** On water temperature, a naive persistence baseline (predict = previous reading) beat tuned XGBoost at all seven horizons out to 2 hours, even with salinity and dissolved oxygen added as context. On air temperature from ONC's Baynes Sound station, where the daily solar cycle gives the model something real to learn, XGBoost cuts RMSE by up to 48% at the twelve hour mark while persistence's R² goes negative at 6 and 12 hours.
+**The same pipeline gave opposite answers on two signals.** On water temperature, a naive persistence baseline (predict = previous reading) beat tuned XGBoost at all seven horizons out to 2 hours, even with salinity and dissolved oxygen added as context. On air temperature from ONC's Baynes Sound station, where the daily solar cycle gives the model something real to learn, XGBoost cut RMSE by up to 48% at the twelve hour mark while persistence's R² went negative at 6 and 12 hours.
 
 ---
 
@@ -111,7 +111,7 @@ This is an auction marketplace split into six Flask REST services (items, users,
 ### [Predicting Social Tags from Song Lyrics](https://github.com/ntdai95/CSC575-Final-Project)
 *Music Retrieval Techniques (CSC 575), University of Victoria · team of 2 · Python, scikit-learn, Transformers, Streamlit*
 
-This asks whether the tags a listener attaches to a song can be recovered from the words of that song alone, across 84,103 Music4All-EN tracks and 14,126 distinct tags once normalised.
+This asks whether the tags a listener attaches to a song can be recovered from the words of that song alone, across 84,103 Music4All-EN tracks and 14,126 distinct tags once normalized.
 
 - Trained one classifier per tag over 84,103 song lyrics, reaching micro F1 0.320 across 50 social tags.
 - Held out 1,723 artists so none spanned the split, which cost only 0.011 micro F1 and showed little artist leakage.
