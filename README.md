@@ -18,6 +18,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 - The [**Distributed Facility Reservation System**](https://github.com/ntdai95/Distributed-Facility-Reservation-System) interoperates with four peer teams through a shared REST contract. It exposes 27 versioned endpoints backed by 71 pytest tests.
 - The [**Auction Marketplace Microservices**](https://github.com/ntdai95/Auction-Website) splits the marketplace across six Flask services with isolated databases and durable messaging. Its 14 Docker containers use dependency ordered startup.
 - The [**Anomaly Detection at Scale on Species Data**](https://github.com/ntdai95/CSC502-Final-Project) implements Isolation Forest in NumPy from the published algorithm. It processed 1,093,203 records and verified runtime scaling linear in tree count.
+- [**Predicting Social Tags from Song Lyrics**](https://github.com/ntdai95/CSC575-Final-Project) recovers 50 listener tags from lyrics alone across 84,103 tracks. Holding out 1,723 artists cost the best model only 0.011 micro F1.
 - The [**End-to-End Multi-Output Fuel Blending System**](https://github.com/ntdai95/Shell.ai-Hackathon-2025) deploys multi-output regression through FastAPI. CatBoost reached a MAPE of 0.64 versus XGBoost’s 1.29.
 
 ---
@@ -121,6 +122,23 @@ This is an Isolation Forest written from the published paper instead of taken fr
 - Implemented the published Isolation Forest algorithm in **NumPy** on **1,093,203** eBird records, with PySpark upstream of the model, reaching **ROC-AUC 0.67**.
 - Stratified samples across eight quantile bins to preserve the data distribution, then confirmed the runtime scales linearly in tree count across the sweep.
 - Identified geographic swamping, where dense regions made the model miss unusual records, and proposed rank transformation plus local density subsampling.
+
+---
+
+### [Predicting Social Tags from Song Lyrics](https://github.com/ntdai95/CSC575-Final-Project)
+*Music Retrieval Techniques (CSC 575), University of Victoria · team of 2 · Python, scikit-learn, Transformers, Streamlit*
+
+This asks whether the tags a listener attaches to a song can be recovered from the words of that song alone, across **84,103 Music4All-EN tracks** and 14,126 distinct tags once normalised.
+
+- One binary classifier per tag over 50 tags, comparing logistic regression, a linear SVM and Naive Bayes on TF-IDF and bag of words, scored at vocabularies of 20, 50 and 100 tags.
+- An **artist-disjoint split** holds out 1,723 artists whose songs appear nowhere in training, and costs the best model **0.011 micro F1**, 0.320 against 0.309.
+- Tuning one cut per tag on validation lifts macro F1 from 0.169 to 0.233 on the random split, improving 44 of the 50 tags.
+
+**The decision threshold mattered more than the model.** The same fitted logistic regression scores **0.067 at the scikit-learn default cut of 0.5 and 0.320 at a cut of 0.15**. Across both splits and all three vocabulary sizes the spread between the three learners never reaches 0.05 micro F1, so the first comparison I ran was reading a threshold artefact rather than a difference between models.
+
+**A sentence embedding baseline tied the bag of words rather than beating it.** MiniLM-L6-v2 at 384 dimensions, against 53,828 TF-IDF terms, reached micro F1 0.315 and 0.308 against 0.320 and 0.309. At the shared cut the embeddings looked better on macro F1, which is the result I nearly reported, but that gap was calibration: once every tag got its own cut the two landed within 0.005 of each other. Tag noise sets the ceiling here, not the representation.
+
+**My contribution** was the splits, the tag vocabulary, the three learners, the threshold study and the embedding baseline. Maki Akinkunmi built the evaluation harness, the audio descriptor comparison and the error analysis.
 
 ---
 
