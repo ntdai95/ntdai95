@@ -63,10 +63,9 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 This is a platform over **10.8M ocean and weather sensor observations** from NOAA and ONC, two agencies whose NetCDF formats don't agree on much.
 
-- Bronze ingestion runs in pandas and xarray, Spark handles the Silver layer, and the result is a **3.69 million row Gold** forecasting table.
-- I validated the XGBoost forecasts on **chronological** holdouts, because the series is temporally correlated and a random split would leak.
-- **Sentence Transformers** embeds the dataset metadata, **Qdrant** searches those vectors and **Ollama** writes the answer, all three running on the host machine.
-- MLflow tracks the experiments and Optuna runs the hyperparameter search, and Docker Compose containerizes FastAPI together with the vector store.
+- Harmonized 10.8 million NOAA and Ocean Networks Canada records into Bronze, Silver and Gold layers with lineage.
+- Cut air temperature RMSE by 48% against persistence in a fixed parameter positive control at twelve hours.
+- Served semantic search behind FastAPI, Qdrant and Ollama at hit@k 0.9 and term recall 0.85 on held out queries.
 
 **I scored retrieval against a held out query set covering every document, reaching hit@k 0.9 and term recall 0.85.**
 
@@ -81,9 +80,9 @@ On **water temperature**, a naive persistence baseline (predict = previous readi
 
 The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models under a hard **1% false positive budget**.
 
-- Stage one scores packets with k-means and an autoencoder, Deep SVDD, and an Anomal-E edge-feature GNN, fused into a single score.
-- Stage two is a supervised flow classifier that consumes that score, calibrated to the 1% budget across **206,000** CIC IoT-DIAD 2024 flows.
-- Binary XGBoost came out best at **99.5% recall, 0.94% FPR, PR-AUC 0.989**, and I regenerated all six under split-first preprocessing.
+- Compared six supervised classifiers on 206,000 CIC IoT-DIAD 2024 flows with preprocessing fit on training only.
+- Selected binary XGBoost under a 1% false positive budget, reaching 99.5% recall at 0.94% FPR and 0.989 PR-AUC.
+- Designed a four condition holdout that exposed capture session leakage, dropping PR-AUC from 0.981 to 0.125.
 
 **The benchmark leaks capture session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four condition holdout to isolate it. Under an honest split with disjoint sessions, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
 
@@ -96,10 +95,9 @@ The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models
 
 This is a booking service that had to interoperate with **four other teams' independent implementations** of one shared HTTP contract that nobody could change unilaterally.
 
-- The service exposes **27 versioned `/v1/` endpoints** with published OpenAPI documentation, the contract the four peer teams built their own implementations against.
-- **71 pytest tests** cover the API, database and reservation rules layers, and every change reruns the whole suite rather than a subset.
-- Every request checks its session token for existence, one-hour freshness and permission scope, so all 27 endpoints enforce one rule instead of each its own.
-- A SQLite layer over four tables models users, reservations and transactions as half hour blocks, enforcing the rules on funds, conflicts and availability.
+- Delivered 27 versioned REST endpoints, published OpenAPI documentation and secured each behind session tokens.
+- Validated API, database, and booking logic with 71 pytest tests rerun on every code change across all three layers.
+- Negotiated one shared booking contract with four teams, then tested against the services they built independently.
 
 ---
 
@@ -108,9 +106,9 @@ This is a booking service that had to interoperate with **four other teams' inde
 
 This is an auction marketplace split into six Flask REST services (items, users, auctions, transactions, watchlist and messages), each owning its own datastore, so a schema change in one cannot break its callers.
 
-- Five of the six services sit behind their own MySQL database and messages uses MongoDB, pairing a relational and a document store in one system.
-- Messages move between services through **RabbitMQ** and are stored in MongoDB for durable delivery, so a consumer that is down does not lose them.
-- The stack runs as **14 Docker containers** with dependency ordered startup on a shared bridge network, so every database is up before the service that reads it.
+- Split a marketplace into six Flask services with isolated MySQL schemas, preventing changes from breaking callers.
+- Routed durable messages through RabbitMQ and stored them in MongoDB across six independently deployed services.
+- Containerized the full stack with 14 Docker containers, dependency ordered startup, and a shared bridge network.
 
 ---
 
@@ -119,9 +117,9 @@ This is an auction marketplace split into six Flask REST services (items, users,
 
 This asks whether the tags a listener attaches to a song can be recovered from the words of that song alone, across **84,103 Music4All-EN tracks** and 14,126 distinct tags once normalised.
 
-- One binary classifier per tag over 50 tags, comparing logistic regression, a linear SVM and Naive Bayes on TF-IDF and bag of words, scored at vocabularies of 20, 50 and 100 tags.
-- An **artist-disjoint split** holds out 1,723 artists whose songs appear nowhere in training, and costs the best model **0.011 micro F1**, 0.320 against 0.309.
-- Tuning one cut per tag on validation lifts macro F1 from 0.169 to 0.233 on the random split, improving 44 of the 50 tags.
+- Trained one classifier per tag over 84,103 song lyrics, reaching micro F1 0.320 across 50 social tags.
+- Held out 1,723 artists so none spanned the split, which cost only 0.011 micro F1 and showed little artist leakage.
+- Measured a MiniLM embedding baseline that tied TF-IDF at micro F1 0.315, showing tag noise set the ceiling.
 
 **The decision threshold mattered more than the model.** The same fitted logistic regression scores **0.067 at the scikit-learn default cut of 0.5 and 0.320 at a cut of 0.15**. Across both splits and all three vocabulary sizes the spread between the three learners never reaches 0.05 micro F1, so the first comparison I ran was reading a threshold artefact rather than a difference between models.
 
@@ -136,9 +134,9 @@ This asks whether the tags a listener attaches to a song can be recovered from t
 
 This is an Isolation Forest written from the published paper instead of taken from a library, evaluated against the records eBird's own reviewers flagged as unusual, a **0.75% base rate** across the dataset.
 
-- Implemented the published Isolation Forest algorithm in **NumPy** on **1,093,203** eBird records, with PySpark upstream of the model, reaching **ROC-AUC 0.67**.
-- Stratified samples across eight quantile bins to preserve the data distribution, then confirmed the runtime scales linearly in tree count across the sweep.
-- Identified geographic swamping, where dense regions made the model miss unusual records, and proposed rank transformation plus local density subsampling.
+- Implemented the published Isolation Forest algorithm in NumPy on 1,093,203 eBird records, reaching ROC-AUC 0.67.
+- Stratified samples across eight quantile bins to preserve the data distribution and verify linear runtime scaling.
+- Identified geographic swamping in dense regions and proposed rank transformation plus local density subsampling.
 
 ---
 
@@ -147,9 +145,9 @@ This is an Isolation Forest written from the published paper instead of taken fr
 
 This predicts **ten properties of a fuel blend** from the fractions and measured properties of its five components, where a linear weighted average of those components does not reproduce the measured blend.
 
-- I built and deployed multi-output regression across 10 blend properties through FastAPI on Dockerized AWS EC2.
+- Built and deployed multi output regression across 10 blend properties through FastAPI on Dockerized AWS EC2.
 - Advanced CatBoost to deployment based on 5-fold cross-validation with a MAPE of 0.64 versus XGBoost’s 1.29.
-- I engineered entropy based mixture metrics and serialized the preprocessing so training and inference stayed consistent.
+- Engineered entropy based mixture metrics and serialized preprocessing so training and inference stay consistent.
 
 ---
 
