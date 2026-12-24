@@ -67,11 +67,7 @@ This is a platform over **10.8M ocean and weather sensor observations** from NOA
 - Cut air temperature RMSE by 48% against persistence in a fixed parameter positive control at twelve hours.
 - Served semantic search behind FastAPI, Qdrant and Ollama at hit@k 0.9 and term recall 0.85 on held out queries.
 
-**I scored retrieval against a held out query set covering every document, reaching hit@k 0.9 and term recall 0.85.**
-
-On **water temperature**, a naive persistence baseline (predict = previous reading) beats the tuned XGBoost model on raw RMSE. That is expected for a high-frequency, smooth signal, and it is why this section gives both numbers instead of the model's R² on its own. I extended the check across seven horizons out to 2 hours, and added a version with sensor context (salinity and dissolved oxygen). Persistence won every horizon, and XGBoost’s R² went negative past 30 minutes, which is what a model looks like when it fits training-period noise instead of learning real drift.
-
-**I ran the same benchmark as a control, on a signal from the same ONC network that should be forecastable.** Air temperature from ONC's Baynes Sound weather station has an obvious deterministic driver (the daily solar cycle) that persistence can't anticipate. There, XGBoost wins decisively from 3-12 hours out. Persistence's R² actually goes negative at 6 and 12 hours, while XGBoost cuts RMSE by up to 48% at the twelve hour mark. The pipeline and the evaluation stayed the same. Only the signal changed, and the answer came out the other way.
+**The same pipeline gave opposite answers on two signals.** On **water temperature**, a naive persistence baseline (predict = previous reading) beat tuned XGBoost at all seven horizons out to 2 hours, even with salinity and dissolved oxygen added as context. On air temperature from ONC's Baynes Sound station, where the daily solar cycle gives the model something real to learn, XGBoost cuts RMSE by up to 48% at the twelve hour mark while persistence's R² goes negative at 6 and 12 hours.
 
 ---
 
@@ -86,9 +82,9 @@ The detector works in two stages on CIC IoT-DIAD 2024, and I compared six models
 
 **The benchmark leaks capture session identity.** Benign traffic was recorded on two days while each attack class occupies its own. The same threshold that holds 1% FPR on one capture day costs 25 to 29% on another. I ran a four condition holdout to isolate it. Under an honest split with disjoint sessions, PR-AUC falls from **0.981 to 0.125**, and holding recall costs **25% FPR**, roughly twenty-five times the budget. Calibration is what breaks first. The ranking itself still holds up.
 
-**My contribution** was the leakage discovery, the four condition experiment, and `verify_context_integrity.py`, which rebuilds the 60 second connection count feature on a truncated capture to prove it uses no future flows.
-
 ---
+
+## Selected Work
 
 ### [Distributed Facility Reservation System](https://github.com/ntdai95/Distributed-Facility-Reservation-System)
 *Applied Software Engineering (MPCS 51220), University of Chicago · team of 4 · Python, FastAPI, SQLite, pytest*
@@ -120,12 +116,6 @@ This asks whether the tags a listener attaches to a song can be recovered from t
 - Trained one classifier per tag over 84,103 song lyrics, reaching micro F1 0.320 across 50 social tags.
 - Held out 1,723 artists so none spanned the split, which cost only 0.011 micro F1 and showed little artist leakage.
 - Measured a MiniLM embedding baseline that tied TF-IDF at micro F1 0.315, showing tag noise set the ceiling.
-
-**The decision threshold mattered more than the model.** The same fitted logistic regression scores **0.067 at the scikit-learn default cut of 0.5 and 0.320 at a cut of 0.15**. Across both splits and all three vocabulary sizes the spread between the three learners never reaches 0.05 micro F1, so the first comparison I ran was reading a threshold artefact rather than a difference between models.
-
-**A sentence embedding baseline tied the bag of words rather than beating it.** MiniLM-L6-v2 at 384 dimensions, against 53,828 TF-IDF terms, reached micro F1 0.315 and 0.308 against 0.320 and 0.309. At the shared cut the embeddings looked better on macro F1, which is the result I nearly reported, but that gap was calibration: once every tag got its own cut the two landed within 0.005 of each other. Tag noise sets the ceiling here, not the representation.
-
-**My contribution** was the splits, the tag vocabulary, the three learners, the threshold study and the embedding baseline. Maki Akinkunmi built the evaluation harness, the audio descriptor comparison and the error analysis.
 
 ---
 
