@@ -38,7 +38,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## Production Experience
 
-**Software Developer, T-Mobile (via BeaconFire Inc.)**<br>
+### Software Developer, T-Mobile (via BeaconFire Inc.)
 *Bellevue, WA · Jun 2022 - Apr 2024 · Java, Spring Boot, Kafka, Cassandra, Jenkins*
 
 - Developed and maintained REST endpoints across 5+ Roaming Business System microservices in Java and Spring Boot.
