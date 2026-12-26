@@ -38,8 +38,7 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## Production Experience
 
-### Software Developer, T-Mobile (via BeaconFire Inc.)
-*Bellevue, WA · Jun 2022 - Apr 2024 · Java, Spring Boot, Kafka, Cassandra, Jenkins*
+**Software Developer, T-Mobile (via BeaconFire Inc.)** · Bellevue, WA · Jun 2022 - Apr 2024
 
 - Developed and maintained REST endpoints across 5+ Roaming Business System microservices in Java and Spring Boot.
 - Automated reprocessing of rejected roaming tests with weekly Kafka retries, cutting manual effort by 80%.
@@ -50,14 +49,9 @@ I am **available from May 2027 to April 2028** for a co-op or internship in soft
 
 ## Education
 
-### M.Eng. Applied Data Science (Co-op)
-*University of Victoria · Sep 2025 - Apr 2028*
-
-### M.S. Computer Science
-*University of Chicago · Sep 2020 - Mar 2022*
-
-### B.S. Economics
-*University of Washington · Sep 2015 - Aug 2019*
+- **M.Eng. Applied Data Science (Co-op)** · University of Victoria · Sep 2025 - Apr 2028
+- **M.S. Computer Science** · University of Chicago · Sep 2020 - Mar 2022
+- **B.S. Economics** · University of Washington · Sep 2015 - Aug 2019
 
 ---
 
